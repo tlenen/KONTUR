@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KONTUR" />
+  <meta name="description" content="KONTUR — Хмарна B2B PWA-платформа операційного контролю, Loss Prevention, SLA, обліку ОЗ та LMS роздрібної мережі." />
+
+  <title>KONTUR — Контроль мережі ТТ</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ==================== AUTH SCREEN ==================== -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img src="./icon.svg" alt="KONTUR" class="brand-icon" />
+        <div class="brand-wordmark">KON<span class="ti-t">T</span>UR</div>
+        <div class="auth-tagline">Операційний аудит · Loss Prevention · ОЗ · LMS</div>
+        <div id="api-status-badge" class="api-badge">
+          <span class="dot warn"></span>
+          <span>Перевірка шлюзу API...</span>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-auth-tab="login">Вхід</button>
+        <button class="auth-tab" data-auth-tab="pin">PIN-код</button>
+        <button class="auth-tab" data-auth-tab="register">Реєстрація</button>
+      </div>
+
+      <!-- Tab: Credentials -->
+      <form id="form-login" class="auth-panel">
+        <div class="field">
+          <label for="login-email">Email або логін</label>
+          <input id="login-email" class="input" type="text" autocomplete="username" placeholder="auditor@network.ua" required />
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Увійти в KONTUR</button>
+      </form>
+
+      <!-- Tab: PIN -->
+      <form id="form-pin" class="auth-panel hidden">
+        <div class="field">
+          <label for="login-pin">Майстер-PIN ревізора</label>
+          <input id="login-pin" class="input mono" type="password" inputmode="numeric" placeholder="••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Увійти за PIN</button>
+      </form>
+
+      <!-- Tab: Register -->
+      <form id="form-register" class="auth-panel hidden">
+        <div class="field">
+          <label for="reg-name">ПІБ співробітника</label>
+          <input id="reg-name" class="input" type="text" placeholder="Іваненко Олександр" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" class="input" type="email" placeholder="manager@network.ua" required />
+        </div>
+        <div class="field">
+          <label for="reg-store">Торгова точка (ТТ)</label>
+          <select id="reg-store" class="input"></select>
+        </div>
+        <div class="field">
+          <label for="reg-pass">Пароль</label>
+          <input id="reg-pass" class="input" type="password" placeholder="Мінімум 6 символів" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Подати заявку</button>
+      </form>
+
+      <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+        <button id="btn-demo-mode" type="button" class="btn btn-block">Демо-доступ (перегляд усіх 7 модулів)</button>
+        <button id="btn-config-api" type="button" class="btn btn-sm btn-block" style="color: var(--text-muted);">Налаштувати URL Google Apps Script (/exec)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-lockup">
+          <img src="./icon.svg" alt="KONTUR" class="brand-icon" />
+          <div class="brand-text-wrap">
+            <div class="brand-wordmark">KON<span class="ti-t">T</span>UR</div>
+            <div class="brand-sub">v8.3 · Titanium Ice</div>
+          </div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-foot">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+          <span id="sidebar-conn-status"><span class="dot"></span> Онлайн</span>
+          <span class="mono">v8.3 PWA</span>
+        </div>
+        <button id="btn-logout-sidebar" class="btn btn-sm btn-block">Вийти</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-lockup topbar-mobile-brand">
+            <img src="./icon.svg" alt="KONTUR" class="brand-icon" />
+            <div class="brand-wordmark">KON<span class="ti-t">T</span>UR</div>
+          </div>
+          <div id="topbar-title" class="topbar-title">Операційний Аудит ТТ</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-pill" title="Поточний користувач">
+            <span class="dot" id="net-dot"></span>
+            <span id="user-name-pill">Ревізор</span>
+          </div>
+          <button id="btn-sync" class="icon-btn" title="Оновити дані з сервера"></button>
+          <button id="btn-theme" class="icon-btn" title="Змінити тему (Світла / Темна)"></button>
+          <button id="btn-install-pwa" class="icon-btn hidden" title="Встановити додаток на пристрій"></button>
+        </div>
+      </header>
+
+      <main id="app-content" class="content"></main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav id="mobile-tabbar" class="mobile-tabbar"></nav>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-root" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 id="modal-title" class="card-title">Діалог</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

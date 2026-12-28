@@ -1,0 +1,36 @@
+{
+  "name": "KONTUR — Контроль мережі ТТ",
+  "short_name": "KONTUR",
+  "description": "Хмарна B2B PWA-система управління стандартами та Loss Prevention для роздрібної мережі: 25 критеріїв аудиту, антифрод-відсічка ревізій, двоконтурний SLA, облік ОЗ та LMS.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "lang": "uk-UA",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
