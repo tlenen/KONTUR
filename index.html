@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KONTUR" />
-  <meta name="description" content="KONTUR — Хмарна B2B PWA-платформа операційного контролю, Loss Prevention, SLA, обліку ОЗ та LMS роздрібної мережі." />
+  <meta name="description" content="KONTUR v8.4 — Хмарна B2B PWA-платформа операційного контролю, Loss Prevention, SLA, обліку ОЗ та LMS роздрібної мережі." />
 
-  <title>KONTUR — Контроль мережі ТТ</title>
+  <title>KONTUR v8.4 — Контроль мережі ТТ</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -22,6 +22,17 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+
+  <!-- DLP Forensic Watermark Overlay (active inside app for restricted roles) -->
+  <div id="dlp-watermark" class="dlp-watermark" aria-hidden="true">
+    <div id="dlp-watermark-inner" class="dlp-watermark-inner"></div>
+  </div>
+
+  <!-- DLP Background Privacy Shield -->
+  <div id="dlp-blur-shield" class="dlp-blur-shield hidden">
+    <div class="brand-wordmark" style="font-size:22px; margin-bottom:8px;">KON<span class="ti-t">T</span>UR · DLP SHIELD</div>
+    <div style="font-size:13px; color:#A1A1AA; max-width:360px;">Екран тимчасово приховано для захисту корпоративних даних. Поверніться у вікно додатку для продовження роботи.</div>
+  </div>
 
   <!-- ==================== AUTH SCREEN ==================== -->
   <section id="auth-screen" class="auth-screen">
@@ -37,9 +48,9 @@
       </div>
 
       <div class="auth-tabs" role="tablist">
-        <button class="auth-tab active" data-auth-tab="login">Вхід</button>
-        <button class="auth-tab" data-auth-tab="pin">PIN-код</button>
-        <button class="auth-tab" data-auth-tab="register">Реєстрація</button>
+        <button type="button" class="auth-tab active" data-auth-tab="login">Вхід</button>
+        <button type="button" class="auth-tab" data-auth-tab="pin">PIN-код</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Реєстрація</button>
       </div>
 
       <!-- Tab: Credentials -->
@@ -50,7 +61,10 @@
         </div>
         <div class="field">
           <label for="login-pass">Пароль</label>
-          <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          <div class="input-wrap">
+            <input id="login-pass" class="input" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="eye-btn" data-toggle-pass="login-pass" aria-label="Показати або приховати пароль" title="Показати / приховати пароль"></button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Увійти в KONTUR</button>
       </form>
@@ -59,7 +73,10 @@
       <form id="form-pin" class="auth-panel hidden">
         <div class="field">
           <label for="login-pin">Майстер-PIN ревізора</label>
-          <input id="login-pin" class="input mono" type="password" inputmode="numeric" placeholder="••••" required />
+          <div class="input-wrap">
+            <input id="login-pin" class="input mono" type="password" inputmode="numeric" maxlength="12" placeholder="••••" required />
+            <button type="button" class="eye-btn" data-toggle-pass="login-pin" aria-label="Показати або приховати PIN" title="Показати / приховати PIN"></button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Увійти за PIN</button>
       </form>
@@ -71,7 +88,7 @@
           <input id="reg-name" class="input" type="text" placeholder="Іваненко Олександр" required />
         </div>
         <div class="field">
-          <label for="reg-email">Email</label>
+          <label for="reg-email">Корпоративний Email</label>
           <input id="reg-email" class="input" type="email" placeholder="manager@network.ua" required />
         </div>
         <div class="field">
@@ -80,14 +97,17 @@
         </div>
         <div class="field">
           <label for="reg-pass">Пароль</label>
-          <input id="reg-pass" class="input" type="password" placeholder="Мінімум 6 символів" required />
+          <div class="input-wrap">
+            <input id="reg-pass" class="input" type="password" minlength="6" placeholder="Мінімум 6 символів" required />
+            <button type="button" class="eye-btn" data-toggle-pass="reg-pass" aria-label="Показати або приховати пароль" title="Показати / приховати пароль"></button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Подати заявку</button>
       </form>
 
       <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
-        <button id="btn-demo-mode" type="button" class="btn btn-block">Демо-доступ (перегляд усіх 7 модулів)</button>
-        <button id="btn-config-api" type="button" class="btn btn-sm btn-block" style="color: var(--text-muted);">Налаштувати URL Google Apps Script (/exec)</button>
+        <button id="btn-demo-mode" type="button" class="btn btn-block">Демо-стенд v8.4 (перевірка ролей та 7 модулів)</button>
+        <button id="btn-config-api" type="button" class="btn btn-sm btn-block" style="color: var(--text-muted);">Налаштування корпоративного шлюзу (/exec)</button>
       </div>
     </div>
   </section>
@@ -102,7 +122,7 @@
           <img src="./icon.svg" alt="KONTUR" class="brand-icon" />
           <div class="brand-text-wrap">
             <div class="brand-wordmark">KON<span class="ti-t">T</span>UR</div>
-            <div class="brand-sub">v8.3 · Titanium Ice</div>
+            <div class="brand-sub">v8.4 · Titanium Ice</div>
           </div>
         </div>
       </div>
@@ -112,9 +132,9 @@
       <div class="sidebar-foot">
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
           <span id="sidebar-conn-status"><span class="dot"></span> Онлайн</span>
-          <span class="mono">v8.3 PWA</span>
+          <span id="dlp-status-pill" class="mono">DLP ON</span>
         </div>
-        <button id="btn-logout-sidebar" class="btn btn-sm btn-block">Вийти</button>
+        <button id="btn-logout-sidebar" type="button" class="btn btn-sm btn-block">Вийти з сесії</button>
       </div>
     </aside>
 
@@ -130,13 +150,13 @@
         </div>
 
         <div class="topbar-right">
-          <div class="user-pill" title="Поточний користувач">
+          <div class="user-pill" id="user-pill-box" title="Поточний користувач та роль">
             <span class="dot" id="net-dot"></span>
             <span id="user-name-pill">Ревізор</span>
           </div>
-          <button id="btn-sync" class="icon-btn" title="Оновити дані з сервера"></button>
-          <button id="btn-theme" class="icon-btn" title="Змінити тему (Світла / Темна)"></button>
-          <button id="btn-install-pwa" class="icon-btn hidden" title="Встановити додаток на пристрій"></button>
+          <button id="btn-sync" type="button" class="icon-btn" title="Оновити дані з сервера"></button>
+          <button id="btn-theme" type="button" class="icon-btn" title="Змінити тему (Світла / Темна)"></button>
+          <button id="btn-install-pwa" type="button" class="icon-btn hidden" title="Встановити додаток на пристрій"></button>
         </div>
       </header>
 
@@ -152,7 +172,7 @@
     <div class="modal-box">
       <div class="card-head">
         <h3 id="modal-title" class="card-title">Діалог</h3>
-        <button id="modal-close" class="icon-btn" aria-label="Закрити">✕</button>
+        <button id="modal-close" type="button" class="icon-btn" aria-label="Закрити">✕</button>
       </div>
       <div id="modal-body"></div>
     </div>

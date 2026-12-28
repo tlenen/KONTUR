@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kontur-pwa-v8.3.1';
+const CACHE_NAME = 'kontur-pwa-v8.4.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Для локальної оболонки: Stale-While-Revalidate
+  // Stale-While-Revalidate для статики оболонки
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)

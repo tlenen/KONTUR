@@ -719,3 +719,190 @@ table.data-table th {
   .hud-actions { width: 100%; justify-content: flex-end; }
   .seg-btn { min-height: 44px; }
 }
+
+
+/* ==================== v8.4 Stage A Additions: Password Eye, Sub-Tabs, DLP ==================== */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-wrap .input {
+  padding-right: 42px;
+}
+.eye-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.eye-btn:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.eye-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Sub-tabs & Filter Bar */
+.sub-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sub-tab {
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.12s ease;
+}
+.sub-tab:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.sub-tab.active {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border-color: var(--accent-bg);
+}
+
+/* Role Switcher Bar (Demo / Testing) */
+.role-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 12px;
+}
+
+/* Photo Comparison Grid (Before / After) */
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.photo-slot {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.photo-slot img {
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* Loss Nodes Compact Grid */
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 900px) {
+  .node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .node-grid, .photo-pair { grid-template-columns: 1fr; }
+}
+
+/* DLP Forensic Watermark & Privacy Shield */
+.dlp-watermark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+body.dlp-restricted .dlp-watermark {
+  opacity: 1;
+}
+.dlp-watermark-inner {
+  position: absolute;
+  inset: -40%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-around;
+  justify-content: space-around;
+  gap: 64px 88px;
+  transform: rotate(-22deg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(148, 163, 184, 0.075);
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-theme="light"] .dlp-watermark-inner {
+  color: rgba(15, 23, 42, 0.065);
+}
+
+body.dlp-restricted .dlp-no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dlp-blur-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #FAFAFA;
+}
+
+@media print {
+  body.dlp-restricted * {
+    display: none !important;
+  }
+  body.dlp-restricted::before {
+    content: "KONTUR DLP: Друк та експорт конфіденційних екранів заборонено політикою безпеки.";
+    display: block !important;
+    padding: 40px;
+    font-size: 18px;
+    font-family: monospace;
+  }
+}
